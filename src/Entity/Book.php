@@ -6,15 +6,18 @@ use App\Repository\BookRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
 {
+    #[Groups(['book:categories'])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups(['book:categories'])]
     #[ORM\Column(length: 100)]
     private ?string $title = null;
 
@@ -24,6 +27,7 @@ class Book
     #[ORM\Column]
     private ?\DateTimeImmutable $publishAt = null;
 
+    #[Groups(['book:categories'])]
     #[ORM\Column(length: 50)]
     private ?string $author = null;
 
@@ -36,8 +40,7 @@ class Book
     #[ORM\ManyToMany(targetEntity: Category::class)]
     private Collection $categories;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $cover = null;
+    
 
     public function __construct()
     {
@@ -133,15 +136,5 @@ class Book
         return $this;
     }
 
-    public function getCover(): ?string
-    {
-        return $this->cover;
-    }
-
-    public function setCover(?string $cover): static
-    {
-        $this->cover = $cover;
-
-        return $this;
-    }
+    
 }

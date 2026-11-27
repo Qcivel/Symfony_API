@@ -5,15 +5,15 @@ info:
 
 http:
   method: POST
-  url: https://127.0.0.1:8001/api/users
+  url: http://127.0.0.1:8000/api/users
   body:
     type: json
     data: |-
       {
-        "email": "user2@example.com",
+        "email": "new@test.fr",
         "plainPassword": "123456",
-        "firstname": "users2",
-        "lastname": "example"
+        "firstname": "Bob",
+        "lastname": "boB"
       }
   auth: inherit
 

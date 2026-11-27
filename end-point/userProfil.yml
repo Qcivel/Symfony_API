@@ -1,0 +1,18 @@
+info:
+  name: userProfil
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://127.0.0.1:8000/api/profil
+  auth:
+    type: bearer
+    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3OTU2MDI0MjUsImV4cCI6MTc5NTYwNjAyNSwicm9sZXMiOlsiUk9MRV9BRE1JTiIsIlJPTEVfVVNFUiJdLCJ1c2VybmFtZSI6InF1ZW50aW5AdGVzdC5mciJ9.nvdXJFLNLohyEyP2VwU0rkoF4ORO81FSWKc5zzFo9PcZP4lmhtWDcy_mXe_wrUakYAqYl0f-vv4UQoOjHUQEN5SS8NK50HLNrPkQv4tyDCTK21mA4vfNGX9e32Ry2cqiW6iG6RtH9tdort5O5mpNyYgptuRT3Ak2F1zTuEW_XIZnwwj9-v4SoTrma_FbyZml-tITuacLwBBVv7h8hPB7f51qbYYk5_Ciggjdo04TPnnq7ppv8zpC866k4SPZMfzxisjUnJcJljgMhv7SbUrkWT-9v_XdOrBScOyqtsI-HFnaVbdSFMlsuNbRk7FW6Qgts2HxOGu0okNzrrCI_Bs9aUG75j1XlEVOZbgeVAEtKYmEnK0rpXcpRoYlm8Iqz-QhKmVWYWZwdg_oqEJ_Y4qFEvjLCzt6U05kepzlKjoMu7sqwHjqSNTnVYoEmgpdB18YLX6h_XuQokgHxdcZb3K5tiADhmMlvADKRqInGdVzhu2Fy7TdTxDMQVev_tIymea6maDR8JbZLxI27uyf5pMHUYsZbwGEuC1S5AdbyiOWWvirCzHaPSF_3ajkuVBUehsmOYAwzX2ZzyqPPemlyvP6REv6DcMoM9zwESaCRb9SB6PPizg5QtgV_MUz6vhLenap-2oEXJoLpxRV_nsmwustpnSYj3sywsHnjSbwudtwN-E
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

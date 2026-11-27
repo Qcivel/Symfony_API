@@ -86,4 +86,15 @@ class BookRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function findByCategoryId(int $id): array
+{
+    return $this->createQueryBuilder('b')
+        ->innerJoin('b.categories', 'c')
+        ->where('c.id = :id')
+        ->setParameter('id', $id)
+        ->orderBy('b.title', 'ASC')
+        ->getQuery()
+        ->getResult();
+}
 }

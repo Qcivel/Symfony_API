@@ -23,4 +23,5 @@
 /config/jwt/*.pem
 ###< lexik/jwt-authentication-bundle ###
 .env.dev
+.env
 migrations/
