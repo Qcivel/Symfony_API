@@ -4,6 +4,8 @@ namespace App\Tests\Unit\Entity;
 
 use PHPUnit\Framework\TestCase;
 use App\Entity\Book;
+use App\Entity\Category;
+
 
 class BookTest extends TestCase
 {
@@ -122,32 +124,33 @@ class BookTest extends TestCase
     {
         // 1 Arrange
         $testBook = new Book();
-
+        $expect = 'test';
         // 2 Act
-        $result = $testBook->setTitle('test');
+        $testBook->setTitle($expect);
 
         // 3 Assert
-        self::assertSame($testBook, $result);
+        self::assertSame($expect, $testBook->getTitle());
     }
 
     public function testSetTitleReturnBadValue(): void
     {
         // 1 Arrange
         $testBook = new Book();
-        $otherBook = new Book();
-
+        
+        $expect = 'test';
+        $actual = 'test2';
         // 2 Act
-        $result = $testBook->setTitle('test');
-
+        $testBook->setTitle($actual);
+        
         // 3 Assert
-        self::assertNotSame($otherBook, $result);
+        self::assertNotSame($expect, $testBook->getTitle());
     }
 
     public function testSetTitleReturnOtherFormat(): void
     {
         // Arrange
         $testCategory = new Book();
-
+        
         // Expect
         $this->expectException(\TypeError::class);
 
@@ -159,24 +162,26 @@ class BookTest extends TestCase
     {
         // 1 Arrange
         $testBook = new Book();
+        $expect = "test";
         // 2 Act
-        $result = $testBook->setAuthor('test');
+        $testBook->setAuthor($expect);
 
         // 3 Assert
-        self::assertSame($testBook, $result);
+        self::assertSame($expect, $testBook->getAuthor());
     }
 
     public function testSetauthorReturnBadValue(): void
     {
         // 1 Arrange
         $testBook = new Book();
-        $otherBook = new Book();
+        $expect = "test";
+        $actual = 'test2';
 
         // 2 Act
-        $result = $testBook->setAuthor('test');
+        $testBook->setAuthor($actual);
 
         // 3 Assert
-        self::assertNotSame($otherBook, $result);
+        self::assertNotSame($expect, $testBook->getAuthor());
     }
 
     public function testSetAuthorReturnOtherFormat(): void
@@ -195,24 +200,26 @@ class BookTest extends TestCase
     {
         // 1 Arrange
         $testBook = new Book();
+        $expect = 'test';
         // 2 Act
-        $result = $testBook->setResume('test');
+        $testBook->setResume($expect);
 
         // 3 Assert
-        self::assertSame($testBook, $result);
+        self::assertSame($expect, $testBook->getResume());
     }
 
     public function testSetResumeReturnBadValue(): void
     {
         // 1 Arrange
         $testBook = new Book();
-        $otherBook = new Book();
+        $expect = 'test';
+        $actual = 'test2';
 
         // 2 Act
-        $result = $testBook->setResume('test');
+        $testBook->setResume($expect);
 
         // 3 Assert
-        self::assertNotSame($otherBook, $result);
+        self::assertNotSame($actual, $testBook->getResume());
     }
 
     public function testSetResumeReturnOtherFormat(): void
@@ -231,27 +238,26 @@ class BookTest extends TestCase
     {
         // 1 Arrange
         $testBook = new Book();
-        $date = new \DateTimeImmutable();
+        $date = new \DateTimeImmutable('2025-01-01');
         // 2 Act
-        $result = $testBook->setPublishAt($date);
+        $testBook->setPublishAt($date);
 
         // 3 Assert
-        self::assertSame($testBook, $result);
+        self::assertSame($date, $testBook->getPublishAt());
     }
 
     public function testSetPublishAtReturnBadValue(): void
     {
         // 1 Arrange
         $testBook = new Book();
-        $otherBook = new Book();
-
-        $date = new \DateTimeImmutable('2025-01-01');
+        $expect = new \DateTimeImmutable('2025-01-01');
+        $actual = new \DateTimeImmutable('2026-01-01');
         
         // 2 Act
-        $result = $testBook->setPublishAt($date);
+        $testBook->setPublishAt($expect);
 
         // 3 Assert
-        self::assertNotSame($otherBook, $result);
+        self::assertNotSame($actual, $testBook->getPublishAt());
     }
 
     public function testSetPublishAtReturnOtherFormat(): void
@@ -264,6 +270,57 @@ class BookTest extends TestCase
 
         // Act
         $testBook->setPublishAt(["tests"]);
+    }
+
+
+    // Exercice 3 
+
+    public function testAddCategoryStoresTheCategoryInstance(): void
+    {
+        // Arrange
+        $book = new Book();
+        $category = new Category();
+        $expected = [$category];
+
+        // Act
+        $book->addCategory($category);
+
+        // Assert
+        $actual = $book->getCategories()->toArray();
+        self::assertSame($expected, $actual);
+    }
+
+    public function testAddCategorySameCategory(): void
+    {
+        // Arrange
+        $book = new Book();
+        $category = new Category();
+        
+        // Act
+        $book->addCategory($category);
+        $book->addCategory($category);
+
+         // Assert
+        $actual = $book->getCategories()->toArray();
+        self::assertCount(1, $actual);
+    }
+
+    public function testAddDisitinctCategory(): void
+    {
+        // Arrange
+        $book = new Book();
+        $category1 = new Category();
+        $category2 = new Category();
+        
+        // Act
+        $book->addCategory($category1);
+        $book->addCategory($category2);
+
+        $book->removeCategory($category1);
+
+         // Assert
+        self::assertSame(true, $book->getCategories()->contains($category2));
+        self::assertCount(1,$book->getCategories());
     }
 
 }
